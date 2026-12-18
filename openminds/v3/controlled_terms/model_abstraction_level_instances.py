@@ -14,24 +14,54 @@ ModelAbstractionLevel.cognitive_modelling = ModelAbstractionLevel(
     id="https://openminds.ebrains.eu/instances/modelAbstractionLevel/cognitiveModelling",
     definition="Modelling of cognitive processes",
     name="cognitive modelling",
+    synonyms=["cognitive model", "cognitive modeling"],
 )
 
 ModelAbstractionLevel.population_modelling = ModelAbstractionLevel(
     id="https://openminds.ebrains.eu/instances/modelAbstractionLevel/populationModelling",
     definition="Modelling of neural circuits at the population level",
     name="population modelling",
+    synonyms=["population model"],
 )
 
 ModelAbstractionLevel.population_modelling_neural_field = ModelAbstractionLevel(
     id="https://openminds.ebrains.eu/instances/modelAbstractionLevel/populationModelling-neuralField",
     definition="Modelling neural populations using the approximation of a neural field",
     name="population modelling: neural field",
+    synonyms=[
+        "neural field population model",
+        "neural field population modeling",
+        "neural field population modelling",
+        "neural-field population model",
+        "neural-field population modeling",
+        "neural-field population modelling",
+        "population modeling: neural field",
+        "population modeling: neural-field",
+        "population modelling: neural-field",
+    ],
 )
 
 ModelAbstractionLevel.population_modelling_neural_mass = ModelAbstractionLevel(
     id="https://openminds.ebrains.eu/instances/modelAbstractionLevel/populationModelling-neuralMass",
     definition="Modelling neural populations using the approximation of neural masses",
     name="population modelling: neural mass",
+    synonyms=[
+        "neural mass model",
+        "neural mass modeling",
+        "neural mass modelling",
+        "neural mass population model",
+        "neural mass population modeling",
+        "neural mass population modelling",
+        "neural-mass model",
+        "neural-mass modeling",
+        "neural-mass modelling",
+        "neural-mass population model",
+        "neural-mass population modeling",
+        "neural-mass population modelling",
+        "population modeling: neural mass",
+        "population modeling: neural-mass",
+        "population modelling: neural-mass",
+    ],
 )
 
 ModelAbstractionLevel.protein_structure = ModelAbstractionLevel(
@@ -50,24 +80,48 @@ ModelAbstractionLevel.spiking_neurons = ModelAbstractionLevel(
     id="https://openminds.ebrains.eu/instances/modelAbstractionLevel/spikingNeurons",
     definition="Modelling neural networks in which the action potentials of individual neurons are represented",
     name="spiking neurons",
+    synonyms=["SNN", "spiking network", "spiking neural network"],
 )
 
 ModelAbstractionLevel.spiking_neurons_biophysical = ModelAbstractionLevel(
     id="https://openminds.ebrains.eu/instances/modelAbstractionLevel/spikingNeurons-biophysical",
     definition="Modelling neural networks in which individual neurons are represented by models with detailed morphology and biophysical models of ion channels",
     name="spiking neurons: biophysical",
+    synonyms=[
+        "biophysical SNN",
+        "biophysical spiking network",
+        "biophysical spiking neural network",
+        "biophysical spiking neurons",
+        "SNN: biophysical",
+        "spiking network: biophysical",
+        "spiking neural network: biophysical",
+    ],
 )
 
 ModelAbstractionLevel.spiking_neurons_point_neuron = ModelAbstractionLevel(
     id="https://openminds.ebrains.eu/instances/modelAbstractionLevel/spikingNeurons-pointNeuron",
     definition="Modelling neural networks in which individual neurons are represented by point neuron models",
     name="spiking neurons: point neuron",
+    synonyms=[
+        "point neuron SNN",
+        "point neuron spiking network",
+        "point neuron spiking neural network",
+        "point neuron spiking neurons",
+        "point-neuron SNN",
+        "point-neuron spiking network",
+        "point-neuron spiking neural network",
+        "point-neuron spiking neurons",
+        "SNN: point neuron",
+        "spiking network: point neuron",
+        "spiking neural network: point neuron",
+    ],
 )
 
-ModelAbstractionLevel.statistical_model = ModelAbstractionLevel(
-    id="https://openminds.ebrains.eu/instances/modelAbstractionLevel/statisticalModel",
+ModelAbstractionLevel.statistical_modelling = ModelAbstractionLevel(
+    id="https://openminds.ebrains.eu/instances/modelAbstractionLevel/statisticalModelling",
     definition="Statistical modelling of neural data generation",
-    name="statistical model",
+    name="statistical modelling",
+    synonyms=["statistical model", "statistical modeling"],
 )
 
 ModelAbstractionLevel.systems_biology = ModelAbstractionLevel(

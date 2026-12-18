@@ -68,8 +68,7 @@ DataType.time_series = DataType(
     id="https://openminds.ebrains.eu/instances/dataType/timeSeries",
     definition="A 'time series' is a list or matrix, where elements are ordered in equally spaced points in time.",
     name="time series",
-    preferred_ontology_identifier=IRI("https://www.wikidata.org/entity/Q186588"),
-    synonyms=["time-series"],
+    synonyms=["time-series", "time-series data", "time series data"],
 )
 
 DataType.vector_graphic = DataType(
