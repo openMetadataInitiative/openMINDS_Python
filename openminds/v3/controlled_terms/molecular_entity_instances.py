@@ -72,6 +72,23 @@ MolecularEntity.alpha_4_beta_2_receptor = MolecularEntity(
     ],
 )
 
+MolecularEntity.alpha_synuclein = MolecularEntity(
+    id="https://openminds.ebrains.eu/instances/molecularEntity/alpha-synuclein",
+    definition="A small, intrinsically disordered presynaptic protein that acts as a non-classical molecular chaperone, facilitating the folding and assembly of diverse protein complexes to govern synaptic vesicle trafficking, neurotransmitter release, and cellular homeostasis.",
+    description="Encoded by the SNCA gene and abundantly expressed in the brain, alpha-synuclein lacks a rigid three-dimensional structure in the cytoplasm, acting as a conformational chameleon that dynamically shifts shape depending on its local cellular environment and binding partners. When interacting with curved lipid membranes or specific target proteins, it adopts structured conformations that stabilize multiprotein assemblies and protect vulnerable cellular machinery against stress-induced denaturation. Through this versatile, chaperone-like behavior, it coordinates a broad spectrum of physiological processes, from promoting SNARE-complex assembly during synaptic plasticity to acting as a histone chaperone in nuclear regulation. However, the very structural flexibility that enables these diverse functions also leaves the protein susceptible to misfolding when disrupted by SNCA mutations, cellular stress, or aging. Under these pathological conditions, alpha-synuclein self-associates into toxic oligomers and insoluble amyloid fibrils, driving the progressive neurodegeneration characteristic of synucleinopathies such as Parkinson's disease.",
+    name="alpha-synuclein",
+    preferred_ontology_identifier=IRI("https://pubchem.ncbi.nlm.nih.gov/protein/O55042"),
+    synonyms=[
+        "alpha synuclein",
+        "NACP",
+        "non-A beta component of AD amyloid",
+        "non-A beta component precursor",
+        "non-A4 component of amyloid precursor",
+        "non-Aβ component precursor",
+        "α-synuclein",
+    ],
+)
+
 MolecularEntity.ampa_receptor = MolecularEntity(
     id="https://openminds.ebrains.eu/instances/molecularEntity/AMPAReceptor",
     definition="The AMPA receptors belong to the class of ionotropic glutamate receptors and mediate fast synaptic transmission in the central nervous system (CNS).",
@@ -188,6 +205,15 @@ MolecularEntity.calbindin = MolecularEntity(
     name="calbindin",
     preferred_ontology_identifier=IRI("http://uri.neuinfo.org/nif/nifstd/nlx_mol_1006006"),
     synonyms=["28kDa", "CALB1", "calbindin 1", "calbindin D28K", "calbindin-D(28k)"],
+)
+
+MolecularEntity.calcium = MolecularEntity(
+    id="https://openminds.ebrains.eu/instances/molecularEntity/calcium",
+    definition="Calcium (Ca) is a chemical element with atomic number 20 and belongs to the alkaline earth metals. [adapted from [Wikipedia](https://en.wikipedia.org/wiki/Calcium)]",
+    description="Calcium is a chemical element; it has symbol Ca and atomic number 20. It is the most abundant metal and the fifth-most abundant element in the human body. Calcium ions (Ca2+) are vital to cell physiology and biochemistry: they act as second messengers in signal transduction, trigger neurotransmitter release and muscle contraction, serve as enzyme cofactors and take part in fertilization. Outside cells, they maintain the potential difference across excitable membranes and are important for protein synthesis and bone formation. [adapted from [Wikipedia](https://en.wikipedia.org/wiki/Calcium)]",
+    name="calcium",
+    preferred_ontology_identifier=IRI("http://purl.obolibrary.org/obo/CHEBI_22985"),
+    synonyms=["Ca"],
 )
 
 MolecularEntity.calcium_calmodulin_protein_kinase_ii = MolecularEntity(
@@ -1157,6 +1183,15 @@ MolecularEntity.m3_receptor = MolecularEntity(
     ],
 )
 
+MolecularEntity.magnesium = MolecularEntity(
+    id="https://openminds.ebrains.eu/instances/molecularEntity/magnesium",
+    definition="Magnesium (Mg) is a chemical element with atomic number 12 and belongs to the alkaline earth metals. [adapted from [Wikipedia](https://en.wikipedia.org/wiki/Magnesium)]",
+    description="Magnesium is a chemical element; it has symbol Mg and atomic number 12. Like the other alkaline earth metals, it occurs naturally only in combination with other elements and almost always has an oxidation state of +2. Magnesium is required for many core functions of cells in the human body and for some 300 enzymes; magnesium ions interact with polyphosphate compounds such as ATP, DNA and RNA. [adapted from [Wikipedia](https://en.wikipedia.org/wiki/Magnesium)]",
+    name="magnesium",
+    preferred_ontology_identifier=IRI("http://purl.obolibrary.org/obo/CHEBI_25108"),
+    synonyms=["Mg"],
+)
+
 MolecularEntity.magnesium_atp = MolecularEntity(
     id="https://openminds.ebrains.eu/instances/molecularEntity/magnesiumATP",
     definition="An ATP binded to magnesium ion (Mg2+) to compose biologically functional form, and most of intracellular ATP and Mg2+ assumed to form Mg-ATP complexes. [adapted from Yamanaka et al. Mitochondrial Mg(2+) homeostasis decides cellular energy metabolism and vulnerability to stress. Sci Rep. 2016 Jul 26;6:30027. doi: 10.1038/srep30027]",
@@ -1385,7 +1420,7 @@ MolecularEntity.nickel = MolecularEntity(
     definition="Nickel is a chemical element; it has symbol Ni and atomic number 28.",
     interlex_identifier=IRI("http://uri.interlex.org/base/ilx_0107575"),
     name="nickel",
-    preferred_ontology_identifier=IRI("http://purl.obolibrary.org/obo/CHEBI_28112"),
+    preferred_ontology_identifier=IRI("http://purl.obolibrary.org/obo/CHEBI_33748"),
     synonyms=["Ni", "niccolum"],
 )
 
@@ -1465,6 +1500,15 @@ MolecularEntity.phosphocreatine_sodium = MolecularEntity(
         "phosphocreatine sodium salt",
         "sodium phosphocreatine",
     ],
+)
+
+MolecularEntity.potassium = MolecularEntity(
+    id="https://openminds.ebrains.eu/instances/molecularEntity/potassium",
+    definition="Potassium (K) is a chemical element with atomic number 19 and belongs to the alkali metals. [adapted from [Wikipedia](https://en.wikipedia.org/wiki/Potassium)]",
+    description="Potassium is a chemical element; it has symbol K and atomic number 19. It is a soft, silvery-white alkali metal. Because of its high chemical reactivity, potassium is found in nature only in ionic salts. Potassium ions are vital for the functioning of all living cells; the transfer of potassium ions across nerve cell membranes is necessary for normal nerve transmission. [adapted from [Wikipedia](https://en.wikipedia.org/wiki/Potassium)]",
+    name="potassium",
+    preferred_ontology_identifier=IRI("http://purl.obolibrary.org/obo/CHEBI_26217"),
+    synonyms=["K"],
 )
 
 MolecularEntity.potassium_chloride = MolecularEntity(
@@ -1558,6 +1602,15 @@ MolecularEntity.sixcomma7_dinitro_1comma4_dihydroquinoxaline_2comma3_dione = Mol
     name="6,7-dinitro-1,4-dihydroquinoxaline-2,3-dione",
     preferred_ontology_identifier=IRI("https://pubchem.ncbi.nlm.nih.gov/compound/3899541"),
     synonyms=["DNQX", "6,7-dinitroquinoxaline-2,3-dione"],
+)
+
+MolecularEntity.sodium = MolecularEntity(
+    id="https://openminds.ebrains.eu/instances/molecularEntity/sodium",
+    definition="Sodium (Na) is a chemical element with atomic number 11 and belongs to the alkali metals. [adapted from [Wikipedia](https://en.wikipedia.org/wiki/Sodium)]",
+    description="Sodium is a chemical element; it has symbol Na and atomic number 11. It is an essential element for all animals and some plants. Sodium ions are the major cation in the extracellular fluid and the major contributor to its osmotic pressure. In nerve cells, the sudden flow of sodium ions into the cell through voltage-gated sodium channels enables the transmission of a nerve impulse, a process called the action potential. [adapted from [Wikipedia](https://en.wikipedia.org/wiki/Sodium)]",
+    name="sodium",
+    preferred_ontology_identifier=IRI("http://purl.obolibrary.org/obo/CHEBI_26712"),
+    synonyms=["Na"],
 )
 
 MolecularEntity.sodium_atp = MolecularEntity(
@@ -1666,7 +1719,7 @@ MolecularEntity.tungsten = MolecularEntity(
     definition="Tungsten (also called wolfram) is a chemical element; it has symbol W and atomic number 74.",
     description="Tungsten is a rare metal found naturally on Earth almost exclusively as compounds with other elements. It was identified as a new element in 1781 and first isolated as a metal in 1783. Its important ores include scheelite and wolframite, the latter lending the element its alternate name. The free element is remarkable for its robustness, especially the fact that it has the highest melting point of all known elements, melting at 3,422 °C (6,192 °F; 3,695 K). It also has the highest boiling point, at 5,930 °C (10,706 °F; 6,203 K). Its density is 19.30 grams per cubic centimetre (0.697 lb/cu in), comparable with that of uranium and gold, and much higher (about 1.7 times) than that of lead. Polycrystalline tungsten is an intrinsically brittle and hard material (under standard conditions, when uncombined), making it difficult to work into metal. However, pure single-crystalline tungsten is more ductile and can be cut with a hard-steel hacksaw.",
     name="tungsten",
-    preferred_ontology_identifier=IRI("http://purl.obolibrary.org/obo/CHEBI_27998"),
+    preferred_ontology_identifier=IRI("http://purl.obolibrary.org/obo/CHEBI_33742"),
     synonyms=["wolfram"],
 )
 

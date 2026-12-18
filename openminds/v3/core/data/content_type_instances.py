@@ -51,7 +51,7 @@ ContentType.application_ldplusjson = ContentType(
     file_extensions=[".jsonld"],
     name="application/ld+json",
     related_media_type=IRI("https://www.iana.org/assignments/media-types/application/ld+json"),
-    synonyms=["JSON-LD"],
+    synonyms=["JSON-LD", "jsonld"],
 )
 
 ContentType.application_octet_stream = ContentType(
@@ -1549,7 +1549,7 @@ ContentType.application_vnd_nwb_nwbnplushdf = ContentType(
     id="https://openminds.ebrains.eu/instances/contentTypes/application_vnd.nwb.nwbn+hdf",
     file_extensions=[".nwb", ".h5"],
     name="application/vnd.nwb.nwbn+hdf",
-    synonyms=["NWB:N"],
+    synonyms=["NWB", "NWB:N"],
 )
 
 ContentType.application_vnd_olympus = ContentType(

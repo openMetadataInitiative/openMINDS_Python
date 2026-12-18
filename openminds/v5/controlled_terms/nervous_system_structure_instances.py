@@ -536,7 +536,14 @@ NervousSystemStructure.ammons_horn = NervousSystemStructure(
     other_ontology_identifiers=["http://uri.interlex.org/base/ilx_0105021"],
     preferred_cross_reference=IRI("https://knowledge-space.org/wiki/UBERON:0001954#hippocampus"),
     preferred_ontology_identifier=IRI("http://purl.obolibrary.org/obo/UBERON_0001954"),
-    synonyms=["ammon gyrus", "ammon horn", "hippocampus major", "hippocampus proper", "hippocampus proprius"],
+    synonyms=[
+        "ammon gyrus",
+        "ammon horn",
+        "cornu ammonis",
+        "hippocampus major",
+        "hippocampus proper",
+        "hippocampus proprius",
+    ],
 )
 
 NervousSystemStructure.ampullary_nerve = NervousSystemStructure(
@@ -5543,6 +5550,8 @@ NervousSystemStructure.corticopontine_fibers = NervousSystemStructure(
         "corticopontine fibers of pons",
         "corticopontine fibers set",
         "corticopontine fibres",
+        "cortico-pontine projections",
+        "corticopontine projections",
         "fibrae corticopontinae",
         "tractus corticopontinus",
     ],
@@ -14666,6 +14675,7 @@ NervousSystemStructure.median_raphe_nucleus = NervousSystemStructure(
         "cell group b8",
         "medial raphe nucleus",
         "median nucleus of the raphe",
+        "median raphe",
         "MRN",
         "nucleus raphes medianus",
         "superior central nucleus",
@@ -20680,7 +20690,7 @@ NervousSystemStructure.primary_motor_cortex = NervousSystemStructure(
     other_ontology_identifiers=["http://uri.interlex.org/base/ilx_0109278"],
     preferred_cross_reference=IRI("https://knowledge-space.org/wiki/UBERON:0001384#primary-motor-cortex-1"),
     preferred_ontology_identifier=IRI("http://purl.obolibrary.org/obo/UBERON_0001384"),
-    synonyms=["motor cortex"],
+    synonyms=["M1", "motor cortex"],
 )
 
 NervousSystemStructure.primary_motor_cortex_layer1 = NervousSystemStructure(
@@ -20890,6 +20900,7 @@ NervousSystemStructure.primary_visual_cortex = NervousSystemStructure(
         "Brodmann area 17",
         "Brodmann area 17, striate",
         "striate cortex",
+        "V1",
     ],
 )
 

@@ -43,6 +43,12 @@ OperatingDevice.server = OperatingDevice(
     preferred_ontology_identifier=IRI("https://www.wikidata.org/entity/Q64729893"),
 )
 
+OperatingDevice.supercomputer = OperatingDevice(
+    id="https://openminds.om-i.org/instances/operatingDevice/supercomputer",
+    definition="A type of computer with a high level of performance as compared to a general-purpose computer. A supercomputer is a type of high-performance computer. [adapted from [Wikipedia](https://en.wikipedia.org/wiki/Supercomputer)]",
+    name="supercomputer",
+)
+
 OperatingDevice.web = OperatingDevice(
     id="https://openminds.om-i.org/instances/operatingDevice/web",
     name="web",
