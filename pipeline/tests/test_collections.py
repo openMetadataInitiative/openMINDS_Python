@@ -166,9 +166,9 @@ class CountingCollection(Collection):
         self.calls = 0
         super().__init__()
 
-    def _add_node(self, node):
+    def _add_node(self, node, seen):
         self.calls += 1
-        super()._add_node(node)
+        super()._add_node(node, seen)
 
 
 def build_chain(n):
@@ -201,3 +201,51 @@ def test_blank_node_ids_follow_depth_first_order():
         ("_:000003", "s0"),
         ("_:000004", "other"),
     ]
+
+
+def build_subject_with_sessions(n_sessions):
+    """
+    Return a subject with one state per recording session,
+    each state descended from the state of the previous session.
+    """
+    return omcore.Subject(lookup_label="sub-01", studied_states=build_chain(n_sessions))
+
+
+def test_add_visits_shared_nodes_once():
+    # each state is reachable both directly from the subject and through the
+    # `descended_from` chain of every later state, but must be visited only once
+    # (visiting it once per path made n_sessions * (n_sessions + 1) / 2 + 1 calls here)
+    collection = CountingCollection()
+    collection.add(build_subject_with_sessions(20))
+    assert len(collection) == 21
+    assert collection.calls == 21
+
+
+def test_add_and_save_with_cycle(tmp_path):
+    # a cycle is not valid metadata, but can arise from a data-entry mistake
+    a = omcore.Organization(name="Organization A")
+    b = omcore.Organization(name="Organization B", has_parents=[a])
+    a.has_parents = [b]
+    collection = CountingCollection()
+    collection.add(a)
+    assert [(node_id, node.name) for node_id, node in collection.nodes.items()] == [
+        ("_:000000", "Organization A"),
+        ("_:000001", "Organization B"),
+    ]
+    assert collection.calls == 2
+
+    collection.save(str(tmp_path / "cycle.jsonld"))
+    assert len(collection) == 2
+
+
+def test_save_adds_shared_nodes_once(tmp_path):
+    # save() picks up child nodes linked after the parent was added to the collection,
+    # also visiting each of them only once
+    subject = omcore.Subject(lookup_label="sub-01")
+    collection = CountingCollection()
+    collection.add(subject)
+    subject.studied_states = build_subject_with_sessions(20).studied_states
+    collection.calls = 0
+    collection.save(str(tmp_path / "sessions.jsonld"))
+    assert len(collection) == 21
+    assert collection.calls == 20
