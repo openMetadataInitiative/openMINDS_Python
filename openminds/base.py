@@ -438,7 +438,9 @@ class IRI:
         if ignore is None:
             ignore = []
         failures = defaultdict(list)
-        if self.value.startswith("file") and "value" not in ignore:
+        if "value" in ignore:
+            return failures
+        if self.value.startswith("file"):
             failures["value"].append("IRI points to a local file path")
         if not rfc3987.match(self.value, rule="IRI"):
             if rfc3987.match(self.value.replace(" ", "%20"), rule="IRI"):

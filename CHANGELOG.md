@@ -123,3 +123,10 @@ This release contains no changes to the library code. It picks up an upstream bu
 - Three classes that are part of the v5.0 specification, but were missing from the previously published schemas, are now available in `core`: `Channel` (embedded), `GridImageSequence` and `RegularTimeSeries`.
 - `Accessibility` has a new `application` property, giving guidance on when a given access type should be selected.
 - 67 instances that were previously classified as `NervousSystemStructure` have been moved to more precise controlled term types: `TissueStructure`, `AnatomicalCavity`, `VascularStructure` or `OrganismSubstance`. Code that referred to any of these as an attribute of `NervousSystemStructure` will need updating.
+
+
+## Next release
+
+- Bug fixes in `validate()`:
+    - when several nested nodes in a property had failures of the same kind (e.g. type errors), only those of the last were reported. Identical messages are still reported once;
+    - an invalid IRI was reported even when `"value"` was in `ignore`.
