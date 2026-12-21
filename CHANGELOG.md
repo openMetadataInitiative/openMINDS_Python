@@ -130,6 +130,7 @@ This release contains no changes to the library code. It picks up an upstream bu
 - Bug fixes in `validate()`:
     - when several nested nodes in a property had failures of the same kind (e.g. type errors), only those of the last were reported. Identical messages are still reported once;
     - an invalid IRI was reported even when `"value"` was in `ignore`.
+- `validate()` has a new `follow_links` argument (default `True`). With `follow_links=False`, the nodes that a node links to are not validated, but embedded nodes and IRIs still are. This is useful when the linked nodes are validated separately, for example when they are saved one by one.
 - Clearer validation messages:
     - a failure in a nested node now gives the path to it, e.g. `"affiliations.member_of: ..."` rather than `"member_of: ..."`, and an invalid IRI gives the property name, e.g. `"iri: Invalid IRI"` rather than `"Invalid IRI"`;
     - when a value has the wrong type, simple values such as strings and numbers are shown, e.g. `"authors: Expected Consortium, Organization, Person, value contains str '00000000-0000-4000-8000-000000000001'"`, which makes it easier to spot an identifier given in place of a node. Long values are shortened;
