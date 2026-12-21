@@ -136,7 +136,8 @@ class Property:
                                 f"{self.name}: Expected {', '.join(t.__name__ for t in self.types)}, " + item_type
                             )
                     elif isinstance(item, (Node, IRI)):
-                        failures.update(item._validate(ignore=ignore, seen=seen))
+                        for key, messages in item._validate(ignore=ignore, seen=seen).items():
+                            failures[key].extend(m for m in messages if m not in failures[key])
                 if self.min_items:
                     if len(value) < self.min_items and "multiplicity" not in ignore:
                         failures["multiplicity"].append(
@@ -171,7 +172,8 @@ class Property:
                         f"{self.name}: Expected {', '.join(t.__name__ for t in self.types)}, " + value_type
                     )
             elif isinstance(value, (Node, IRI)):
-                failures.update(value._validate(ignore=ignore, seen=seen))
+                for key, messages in value._validate(ignore=ignore, seen=seen).items():
+                    failures[key].extend(m for m in messages if m not in failures[key])
         # todo: check formatting, multiline
         return failures
 
