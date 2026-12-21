@@ -13,6 +13,28 @@ from .registry import lookup
 from .base import Node, IRI, Link
 
 
+# Values of these types are shown in validation messages, as well as their type
+_SHOWN_VALUE_TYPES = (str, bool, int, float, date, datetime)
+_MAX_SHOWN_LENGTH = 60
+
+
+def _describe(value):
+    """
+    Describe a value that has the wrong type, for a validation message: its type,
+    the types a link points to, or, for a simple value such as a string, the value itself.
+    """
+    if isinstance(value, Link):
+        if value.allowed_types:
+            return f"a link to {', '.join(getattr(t, '__name__', str(t)) for t in value.allowed_types)}"
+        return "a link"
+    if isinstance(value, _SHOWN_VALUE_TYPES):
+        shown = repr(value)
+        if len(shown) > _MAX_SHOWN_LENGTH:
+            shown = shown[: _MAX_SHOWN_LENGTH - 3] + "..."
+        return f"{type(value).__name__} {shown}"
+    return type(value).__name__
+
+
 def _could_be_instance(value, types):
     """
     True if a Link's allowed types are consistent with the given types
@@ -107,17 +129,39 @@ class Property:
         Arguments:
             value: the value to be checked
             ignore: an optional list of check types that should be ignored
-                    ("required", "type", "multiplicity")
+                    ("required", "type", "multiplicity", "value")
             seen: for internal use: contains a set with Python object ids that have
                   already been encountered in the validation tree.
 
         Returns a dict containing information about any validation failures.
+        Failures in nested nodes are prefixed with the path to them, e.g. "affiliations.member_of: ...".
         """
         if ignore is None:
             ignore = []
         if not isinstance(ignore, (list, tuple)):
             raise TypeError("`ignore` must be a list or tuple")
         failures = defaultdict(list)
+
+        def add(key, messages):
+            failures[key].extend(m for m in messages if m not in failures[key])
+
+        def check_item(item):
+            if not (isinstance(item, self.types) or _could_be_instance(item, self.types)):
+                if "type" not in ignore:
+                    add(
+                        "type",
+                        [
+                            f"{self.name}: Expected {', '.join(t.__name__ for t in self.types)}, "
+                            f"value contains {_describe(item)}"
+                        ],
+                    )
+            elif isinstance(item, IRI):
+                for key, messages in item._validate(ignore=ignore, seen=seen).items():
+                    add(key, [f"{self.name}: {message}" for message in messages])
+            elif isinstance(item, Node):
+                for key, messages in item._validate(ignore=ignore, seen=seen).items():
+                    add(key, [f"{self.name}.{message}" for message in messages])
+
         if value is None:
             if self.required and "required" not in ignore:
                 failures["required"].append(f"{self.name} is required, but was not provided")
@@ -126,18 +170,7 @@ class Property:
                 if not isinstance(value, (list, tuple)):
                     value = [value]
                 for item in value:
-                    if not (isinstance(item, self.types) or _could_be_instance(item, self.types)):
-                        if "type" not in ignore:
-                            if isinstance(item, Link):
-                                item_type = f"value contains a link to {item.allowed_types}"
-                            else:
-                                item_type = f"value contains {type(item).__name__}"
-                            failures["type"].append(
-                                f"{self.name}: Expected {', '.join(t.__name__ for t in self.types)}, " + item_type
-                            )
-                    elif isinstance(item, (Node, IRI)):
-                        for key, messages in item._validate(ignore=ignore, seen=seen).items():
-                            failures[key].extend(m for m in messages if m not in failures[key])
+                    check_item(item)
                 if self.min_items:
                     if len(value) < self.min_items and "multiplicity" not in ignore:
                         failures["multiplicity"].append(
@@ -161,18 +194,8 @@ class Property:
                     failures["multiplicity"].append(
                         f"{self.name} does not accept multiple values, but contains {len(value)}"
                     )
-            elif not (isinstance(value, self.types) or _could_be_instance(value, self.types)):
-                if "type" not in ignore:
-                    if isinstance(value, Link):
-                        value_type = f"value contains a link to {value.allowed_types}"
-                    else:
-                        value_type = f"value contains {type(value).__name__}"
-                    failures["type"].append(
-                        f"{self.name}: Expected {', '.join(t.__name__ for t in self.types)}, " + value_type
-                    )
-            elif isinstance(value, (Node, IRI)):
-                for key, messages in value._validate(ignore=ignore, seen=seen).items():
-                    failures[key].extend(m for m in messages if m not in failures[key])
+            else:
+                check_item(value)
         # todo: check formatting, multiline
         return failures
 

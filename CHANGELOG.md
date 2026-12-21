@@ -130,3 +130,11 @@ This release contains no changes to the library code. It picks up an upstream bu
 - Bug fixes in `validate()`:
     - when several nested nodes in a property had failures of the same kind (e.g. type errors), only those of the last were reported. Identical messages are still reported once;
     - an invalid IRI was reported even when `"value"` was in `ignore`.
+- Clearer validation messages:
+    - a failure in a nested node now gives the path to it, e.g. `"affiliations.member_of: ..."` rather than `"member_of: ..."`, and an invalid IRI gives the property name, e.g. `"iri: Invalid IRI"` rather than `"Invalid IRI"`;
+    - when a value has the wrong type, simple values such as strings and numbers are shown, e.g. `"authors: Expected Consortium, Organization, Person, value contains str '00000000-0000-4000-8000-000000000001'"`, which makes it easier to spot an identifier given in place of a node. Long values are shortened;
+    - a link of the wrong type is described by the names of the types it points to, e.g. `"a link to Person"`, rather than by a list of classes.
+
+### Changes in behaviour
+
+- Code that compares validation messages from nested nodes, or of invalid IRIs, with expected strings will need updating, since these messages are now prefixed with the path to the property (see above).
