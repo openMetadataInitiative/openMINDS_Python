@@ -127,7 +127,7 @@ This release contains no changes to the library code. It picks up an upstream bu
 
 ## Release 0.7.0 (2026-12-21)
 
-Note that this release contains a change in the format of validation messages, which may require changes in downstream code. See "Changes in behaviour" below.
+Note that this release contains a change in the format of validation messages, and changes to the names of a few instances in the instance library, which may require changes in downstream code. See "Changes in behaviour" below.
 
 - `validate()` has a new `follow_links` argument (default `True`) [#113](https://github.com/openMetadataInitiative/openMINDS_Python/pull/113). With `follow_links=False`, the nodes that a node links to are not validated, but embedded nodes and IRIs still are. This is useful when the linked nodes are validated separately, for example when they are saved one by one.
 - Clearer validation messages [#112](https://github.com/openMetadataInitiative/openMINDS_Python/pull/112):
@@ -145,3 +145,7 @@ Note that this release contains a change in the format of validation messages, w
 ### Changes in behaviour
 
 - Code that compares validation messages from nested nodes, or of invalid IRIs, with expected strings will need updating, since these messages are now prefixed with the path to the property (see above).
+- The instance library has been updated, adding about 250 instances. A few existing instances have been renamed or removed, so code that refers to them by name will need updating:
+    - `AgeCategory.perinatal` is now `AgeCategory.perinate`, and `ModelAbstractionLevel.statistical_model` is now `ModelAbstractionLevel.statistical_modelling`;
+    - in `v5` and `latest`, `Accessibility.direct_virtual_authorized_controlled_access` is now `Accessibility.direct_virtual_authorized_restricted_access`;
+    - in `v3` and `v4`, five MRI coil instances of `DeviceType` (`mri_body_coil`, `mri_extremity_coil`, `mri_head_coil`, `mri_multi_coil_array` and `mri_surface_coil`) have been removed, to match `v5` and `latest`.
