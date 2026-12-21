@@ -125,16 +125,22 @@ This release contains no changes to the library code. It picks up an upstream bu
 - 67 instances that were previously classified as `NervousSystemStructure` have been moved to more precise controlled term types: `TissueStructure`, `AnatomicalCavity`, `VascularStructure` or `OrganismSubstance`. Code that referred to any of these as an attribute of `NervousSystemStructure` will need updating.
 
 
-## Next release
+## Release 0.7.0 (2026-12-21)
 
-- Bug fixes in `validate()`:
-    - when several nested nodes in a property had failures of the same kind (e.g. type errors), only those of the last were reported. Identical messages are still reported once;
-    - an invalid IRI was reported even when `"value"` was in `ignore`.
-- `validate()` has a new `follow_links` argument (default `True`). With `follow_links=False`, the nodes that a node links to are not validated, but embedded nodes and IRIs still are. This is useful when the linked nodes are validated separately, for example when they are saved one by one.
-- Clearer validation messages:
+Note that this release contains a change in the format of validation messages, which may require changes in downstream code. See "Changes in behaviour" below.
+
+- `validate()` has a new `follow_links` argument (default `True`) [#113](https://github.com/openMetadataInitiative/openMINDS_Python/pull/113). With `follow_links=False`, the nodes that a node links to are not validated, but embedded nodes and IRIs still are. This is useful when the linked nodes are validated separately, for example when they are saved one by one.
+- Clearer validation messages [#112](https://github.com/openMetadataInitiative/openMINDS_Python/pull/112):
     - a failure in a nested node now gives the path to it, e.g. `"affiliations.member_of: ..."` rather than `"member_of: ..."`, and an invalid IRI gives the property name, e.g. `"iri: Invalid IRI"` rather than `"Invalid IRI"`;
     - when a value has the wrong type, simple values such as strings and numbers are shown, e.g. `"authors: Expected Consortium, Organization, Person, value contains str '00000000-0000-4000-8000-000000000001'"`, which makes it easier to spot an identifier given in place of a node. Long values are shortened;
     - a link of the wrong type is described by the names of the types it points to, e.g. `"a link to Person"`, rather than by a list of classes.
+- A new option for the `by_name()` method, `ignore_separators` [#105](https://github.com/openMetadataInitiative/openMINDS_Python/pull/105). Set it to `True` to treat hyphens, underscores and slashes as spaces, and to ignore repeated whitespace, when matching names.
+- The helper functions used by `by_name()` to match names can now be imported from `openminds.base`, for reuse in other packages [#106](https://github.com/openMetadataInitiative/openMINDS_Python/pull/106).
+- `Collection.add()` and `Collection.save()` are faster for collections with many linked nodes [#107](https://github.com/openMetadataInitiative/openMINDS_Python/pull/107), [#110](https://github.com/openMetadataInitiative/openMINDS_Python/pull/110). Each node is now visited only once, so the time taken no longer grows with the square of the number of nodes when nodes are linked in chains.
+- Bug fixes:
+    - in `validate()`, when several nested nodes in a property had failures of the same kind (e.g. type errors), only those of the last were reported. Identical messages are still reported once [#111](https://github.com/openMetadataInitiative/openMINDS_Python/pull/111);
+    - in `validate()`, an invalid IRI was reported even when `"value"` was in `ignore` [#111](https://github.com/openMetadataInitiative/openMINDS_Python/pull/111);
+    - adding a node to a `Collection`, or saving a collection, raised `RecursionError` if nodes linked to each other in a cycle [#110](https://github.com/openMetadataInitiative/openMINDS_Python/pull/110).
 
 ### Changes in behaviour
 
