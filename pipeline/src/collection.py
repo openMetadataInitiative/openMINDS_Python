@@ -48,15 +48,22 @@ class Collection:
         Child nodes that are referenced from the explicitly
         listed nodes will also be added.
         """
+        seen = set()
         for node in nodes:
-            self._add_node(node)
+            if id(node) not in seen:
+                self._add_node(node, seen)
 
-    def _add_node(self, node):
+    def _add_node(self, node, seen):
+        # `seen` holds the ids of the node objects already visited in this traversal,
+        # so that a node reachable by several paths is visited only once,
+        # and cycles do not cause infinite recursion
+        seen.add(id(node))
         if node.id is None:
             node.id = self._get_blank_node_identifier()
         self.nodes[node.id] = node
         for linked_node in node._direct_links:
-            self._add_node(linked_node)
+            if id(linked_node) not in seen:
+                self._add_node(linked_node, seen)
 
     def _get_blank_node_identifier(self):
         # see https://www.w3.org/TR/json-ld11/#identifying-blank-nodes
@@ -126,6 +133,7 @@ class Collection:
         # in case a user has added additional child nodes _after_ adding the parent node to the collection
         # we first re-add all child nodes to the collection.
         # This is probably not the most elegant or fast way to do this, but it is simple and robust.
+        seen = set()
         for node in tuple(self.nodes.values()):
 
             if node.type_.startswith("https://openminds.ebrains.eu/"):
@@ -134,7 +142,8 @@ class Collection:
                 data_context = {"@vocab": "https://openminds.om-i.org/props/"}
 
             for linked_node in node._direct_links:
-                self._add_node(linked_node)
+                if id(linked_node) not in seen:
+                    self._add_node(linked_node, seen)
         # Now we can actually save the nodes
         if not individual_files:
             if os.path.exists(path):
