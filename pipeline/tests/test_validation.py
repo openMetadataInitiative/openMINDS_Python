@@ -87,3 +87,30 @@ def test_type_failure_messages():
 def test_failures_in_linked_nodes_give_the_path():
     dataset = om.core.Dataset(authors=[om.core.Person(family_name="Lovelace")])
     assert "authors.given_name is required, but was not provided" in dataset.validate()["required"]
+
+
+def test_follow_links():
+    # the person is linked, so is validated only with follow_links=True
+    dataset = om.core.Dataset(authors=[om.core.Person(family_name="Lovelace")])
+    message = "authors.given_name is required, but was not provided"
+    assert message in dataset.validate()["required"]
+    assert message not in dataset.validate(follow_links=False)["required"]
+
+
+def test_follow_links_false_still_validates_embedded_nodes():
+    # the affiliation is embedded, so is validated even with follow_links=False
+    person = om.core.Person(given_name="Ada", affiliations=[om.core.Affiliation(member_of="Analytical Engines Ltd")])
+    assert person.validate(follow_links=False) == {
+        "type": [
+            "affiliations.member_of: Expected Consortium, Organization, value contains str 'Analytical Engines Ltd'"
+        ]
+    }
+
+
+def test_follow_links_false_still_checks_type_of_linked_nodes():
+    # the type of a linked node is checked, just not its contents
+    mouse = om.controlled_terms.Species.mus_musculus
+    dsv = om.core.DatasetVersion(accessibility=mouse)
+    assert dsv.validate(ignore=["required"], follow_links=False) == {
+        "type": ["accessibility: Expected ProductAccessibility, value contains Species"]
+    }

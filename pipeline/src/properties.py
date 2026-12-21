@@ -10,7 +10,7 @@ from numbers import Real
 from typing import Optional, Union, Iterable
 
 from .registry import lookup
-from .base import Node, IRI, Link
+from .base import Node, IRI, Link, LinkedMetadata
 
 
 # Values of these types are shown in validation messages, as well as their type
@@ -122,7 +122,7 @@ class Property:
     def is_link(self) -> bool:
         return issubclass(self.types[0], Node)
 
-    def validate(self, value, ignore=None, seen=None):
+    def validate(self, value, ignore=None, seen=None, follow_links=True):
         """
         Check whether `value` satisfies all constraints.
 
@@ -132,6 +132,8 @@ class Property:
                     ("required", "type", "multiplicity", "value")
             seen: for internal use: contains a set with Python object ids that have
                   already been encountered in the validation tree.
+            follow_links: whether to also validate linked nodes (default True).
+                  Embedded nodes, and IRIs, are always validated.
 
         Returns a dict containing information about any validation failures.
         Failures in nested nodes are prefixed with the path to them, e.g. "affiliations.member_of: ...".
@@ -158,8 +160,8 @@ class Property:
             elif isinstance(item, IRI):
                 for key, messages in item._validate(ignore=ignore, seen=seen).items():
                     add(key, [f"{self.name}: {message}" for message in messages])
-            elif isinstance(item, Node):
-                for key, messages in item._validate(ignore=ignore, seen=seen).items():
+            elif isinstance(item, Node) and (follow_links or not isinstance(item, LinkedMetadata)):
+                for key, messages in item._validate(ignore=ignore, seen=seen, follow_links=follow_links).items():
                     add(key, [f"{self.name}.{message}" for message in messages])
 
         if value is None:

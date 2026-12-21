@@ -172,19 +172,22 @@ class Node(metaclass=Registry):
             raise NameError(f"Unexpected arguments for {cls}: {tuple(data_copy.keys())}")
         return cls(**deserialized_data)
 
-    def validate(self, ignore=None):
+    def validate(self, ignore=None, follow_links=True):
         """
         Check whether all constraints are satisfied.
 
         Arguments:
             ignore: an optional list of check types that should be ignored
-                    ("required", "type", "multiplicity")
+                    ("required", "type", "multiplicity", "value")
+            follow_links: whether to also validate the nodes this node links to,
+                    and the nodes they link to, and so on (default True).
+                    Embedded nodes are always validated.
 
         Returns a dict containing information about any validation failures.
         """
-        return dict(self._validate(ignore=ignore))
+        return dict(self._validate(ignore=ignore, follow_links=follow_links))
 
-    def _validate(self, ignore=None, seen=None):
+    def _validate(self, ignore=None, seen=None, follow_links=True):
         # this is implemented as an internal method so that the
         # "seen" set, needed to avoid possible infinite recursion,
         # can be hidden from the public interface.
@@ -195,7 +198,9 @@ class Node(metaclass=Registry):
             value = getattr(self, property.name, None)
             if (id(self), property.name) not in seen:
                 seen.add((id(self), property.name))
-                for key, values in property.validate(value, ignore=ignore, seen=seen).items():
+                for key, values in property.validate(
+                    value, ignore=ignore, seen=seen, follow_links=follow_links
+                ).items():
                     failures[key] += values
         return failures
 
